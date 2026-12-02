@@ -1,5 +1,9 @@
 # Forge
 
+## 마이그레이션 현황 · 2026-12-02
+
+Forge는 로컬 CLI로 운영합니다. 기존 Vercel 프로젝트는 제거했습니다. [핸드오프](docs/HANDOFF.md).
+
 Forge is a local-first Skill exploration and engineering toolkit. It indexes publicly available Agent Skills, lets you search and inspect the locally cached registry, and builds a safe, machine-readable context for the software project you are working on.
 
 It is deliberately more than a skills.sh downloader: the long-term product connects versioned Skill knowledge with project context, explicit pins, composition experiments, audits, and agent adapters.
