@@ -185,7 +185,25 @@ def _installed_version() -> str:
         return "unknown (not installed)"
 
 
+def _tolerate_unencodable_output() -> None:
+    """Keep the console's encoding but never crash on text it cannot represent.
+
+    Skill text is external data and often contains characters (em dashes, emoji) that a
+    legacy code page such as cp949 or cp1252 cannot encode. Replacing them is better than
+    aborting the command halfway through its output.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(errors="replace")
+        except (ValueError, OSError):
+            continue
+
+
 def main(argv: list[str] | None = None) -> int:
+    _tolerate_unencodable_output()
     args = build_parser().parse_args(argv)
     try:
         if args.command == "doctor":
